@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de mascotas Evan</title>
+</head>
+    <style>
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: linear-gradient(120deg, #075985, #0e7490);
+            color: white;
+            padding: 28px 24px;
+            margin: 16px 18px 0;
+            border-radius: 24px;
+            border-bottom: 6px solid #22b8cf;
+        }
+
+        :root {
+            color-scheme: light;
+            font-family: Arial, sans-serif;
+            color: #17324d;
+            background: #edf6ff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(180deg, #dceeff 0, #f5faff 340px, #edf6ff 100%);
+            text-align: center;
+        }
+
+        body > header {
+            padding: 58px 24px 48px;
+            color: white;
+            text-align: center;
+            background: linear-gradient(130deg, #123b70, #087eae);
+            border-bottom: 5px solid #61c5ed;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            letter-spacing: 0.02em;
+        }
+
+        body > header p {
+            margin: 14px 0 0;
+            color: #e1f4ff;
+            font-size: 1.1rem;
+        }
+
+        main {
+            width: min(1120px, calc(100% - 32px));
+            margin: 36px auto 60px;
+        }
+
+        h2 {
+            margin: 0 0 22px;
+            color: #174e7a;
+            text-align: center;
+            font-size: 1.7rem;
+        }
+
+        main > section:first-child {
+            max-width: 720px;
+            margin: 0 auto 48px;
+            padding: 28px;
+            background: white;
+            border: 1px solid #c9e2f5;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px #174e7a18;
+        }
+
+        main > section:first-child form {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            align-items: center;
+            gap: 12px 16px;
+        }
+
+        label {
+            color: #244b6c;
+            font-weight: 700;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            min-width: 0;
+            padding: 11px 12px;
+            color: #17324d;
+            font: inherit;
+            background: #f8fbff;
+            border: 1px solid #b9d3e8;
+            border-radius: 9px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: 3px solid #b9e5fb;
+            border-color: #1683b5;
+        }
+
+        main > section:first-child button {
+            grid-column: 1 / -1;
+            margin-top: 6px;
+        }
+
+        button {
+            padding: 12px 18px;
+            color: white;
+            font: inherit;
+            font-weight: 700;
+            background: #087eae;
+            border: 0;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: background 160ms ease, transform 160ms ease;
+        }
+
+        button:hover {
+            background: #075b87;
+            transform: translateY(-1px);
+        }
+
+        main > section:last-child {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            align-items: stretch;
+            gap: 22px;
+        }
+
+        main > section:last-child > h2,
+        main > section:last-child > p {
+            grid-column: 1 / -1;
+        }
+
+        main > section:last-child > h2 {
+            margin-bottom: 0;
+        }
+
+        hr {
+            width: 85%;
+            border: 0;
+            border-top: 2px solid #b7deef;
+            margin: 35px auto;
+        }
+
+        table {
+            width: 96%;
+            max-width: 1200px;
+            margin: 25px auto;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 5px 16px rgba(18, 74, 105, 0.1);
+        }
+
+        th, td {
+            border: 1px solid #b6d8e8;
+            padding: 12px 9px;
+        }
+
+        th {
+            background: #64a4b8;
+            color: white;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                gap: 8px;
+                padding: 20px 12px;
+                margin: 12px 10px 0;
+            }
+
+            h1 {
+                font-size: clamp(20px, 6vw, 30px);
+                letter-spacing: 0;
+            }
+
+            header p {
+                font-size: 14px;
+            }
+        }
+    </style>
+<body>
+    <hearder>
+        <h1>😼Registro de mascotas😼</h1>
+        <p> Selecciona el tipo de busqueda que deseas realizar</p>
+    </hearder>
+
+    <form action="/" method="GET">
+        <button type="submit" name="busqueda" value="todas"> Mostrar todas</button>
+
+        <button type="submit" name="busqueda" value="perros">
+            Buscar perros
+        </button>
+
+        <button type="submit" name="busqueda" value="letra">
+            Nombres con S
+        </button>
+
+        <button type="submit" name="busqueda" value="edad">
+            Mayor a 5 años
+        </button>
+
+    </form>
+
+    <h2>Resultados de la busqueda</h2>
+
+    <table>
+        
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Especie</th>
+            <th>Edad</th>
+        </tr>
+
+        {% for mascota in mascotas %}
+
+        <tr>
+            <td>{{ mascota[0] }}</td>
+            <td>{{ mascota[1] }}</td>
+            <td>{{ mascota[2] }}</td>
+            <td>{{ mascota[3] }}</td>
+        </tr>
+
+        {% endfor %}
+    </table>
+
+    <p> Total de mascotas encontradas: {{ mascotas | length }}</p>
+</body>
+</html>
